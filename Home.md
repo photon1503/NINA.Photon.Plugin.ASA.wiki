@@ -6,7 +6,7 @@ A plugin for [N.I.N.A.](https://nighttime-imaging.eu/) (Nighttime Imaging 'N' As
 
 ## Features
 
-1. **MLTP** Path Generation System
+1. **MLPT** Path Generation System
 
  - Automatically calculates optimal tracking paths for your specific observation parameters
  - Integrates directly with AutoSlew
@@ -15,6 +15,9 @@ A plugin for [N.I.N.A.](https://nighttime-imaging.eu/) (Nighttime Imaging 'N' As
  - Motor control
  - Fan control
  - Cover control
+ - MLPT integration
+3. **Triggers**
+ - Catch errors from Autoslew 
 2. **Pointing Model Generation**
 
 
@@ -43,7 +46,7 @@ A plugin for [N.I.N.A.](https://nighttime-imaging.eu/) (Nighttime Imaging 'N' As
   - Open/close telescope covers.
   - Power telescope motors on/off.
 
-# MLTP Integration
+# MLPT Integration
 
 ## Interactive Mode Operation
 
@@ -52,7 +55,7 @@ A plugin for [N.I.N.A.](https://nighttime-imaging.eu/) (Nighttime Imaging 'N' As
 
 
 1. **Initial Setup**  
-Select MLTP as your tracking generator and synchronize with your telescope's current coordinates.
+Select MLPT as your tracking generator and synchronize with your telescope's current coordinates.
 
 2. **Time Configuration**  
 - **Start Time**: Typically set to "Now" with zero offset  

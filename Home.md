@@ -6,17 +6,17 @@ A plugin for [N.I.N.A.](https://nighttime-imaging.eu/) (Nighttime Imaging 'N' As
 
 ## Features
 
-1. MLTP Path Generation System
+1. **MLTP** Path Generation System
 
  - Automatically calculates optimal tracking paths for your specific observation parameters
  - Integrates directly with AutoSlew
  - Supports both interactive and fully automated sequencing modes
-
-2. Pointing Model Generation
-3. Sequence items
+3. **Sequence items**
  - Motor control
  - Fan control
  - Cover control
+2. **Pointing Model Generation**
+
 
 # System requirements
 
@@ -138,15 +138,4 @@ Visual indicators in AutoSlew provide real-time feedback:
 - **On Error**:
   - Triggers when there is a series error in Autoslew which needs manual intervention
 
----
 
-## Example Workflow
-```markdown
-1. **Pre-Imaging Setup**:
-   - Open cover → Power on motor → Start fans.
-2. **MLPT Sequence**:
-   - Start MLPT tracking → Begin imaging loop.
-3. **Post-Flip Action**:
-   - After meridian flip, recenter target using plate-solving.
-4. **Safety Protocols**:
-   - On error: Stop sequence, close cover, and send alert via email.

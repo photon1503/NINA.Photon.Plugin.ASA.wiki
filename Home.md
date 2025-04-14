@@ -83,59 +83,28 @@ Key implementation notes:
 The system computes tracking paths using:
 
  - Current equatorial coordinates
-
- - User-defined duration limits
-
- - Mechanical characteristics of your specific mount
-
-2. Safety Validation
-Paths automatically adjust for:
-
-- Meridian flip positions
-
-- Horizon limits
+ - Meridian flip limit
+ - Horizon limits
 
 3. Mount Movement
-Implements two-stage motion protocol:
 
-```mermaid
-graph TD
-  A[Start Position] --> B[Final Position Test]
-  B --> C[Return to Start]
-  C --> D[Begin Tracking]
-```
+The mount will slew to the last point of the MLPT path, to have the telescope balanced already. It will not take an image. It will then slew back and start with the images along the tracking path and again return to the starting position when finished.
+
+
 ### Status Monitoring
 Visual indicators in AutoSlew provide real-time feedback:
 
 * Yellow LPT Button: Confirms data receipt
 ### Triggers
 - **MLPT Flip Handling**:
-  - Automate actions after a meridian flip.
+  - Create new MLPT after a meridian flip.
 - **MLPT After Time **:
-  - Schedule new MLPT after a given time.
+  - Create new MLPT after a given time.
 - **Error Handling**:
   - Execute fallback sequences on equipment or software errors.
 
----
 
-## Usage
 
-### Accessing the Plugin
-1. Open N.I.N.A. and navigate to the **Sequencer** tab.
-2. Click **Add Sequence Item** and select **ASA Tools** from the plugin dropdown.
 
-### Configuring Sequence Items
-- **MLPT Start/Stop**:
-  - Add to your sequence to initiate or halt MLPT tracking.
-- **Fans/Cover/Motor Control**:
-  - Configure delays, safety checks, or dependencies (e.g., "Turn fans on only if temperature > 25°C").
-
-### Setting Up Triggers
-- **MLPT After Flip**:
-  - Trigger actions like recentering the target or restarting imaging.
-- **MLPT After Time**:
- 
-- **On Error**:
-  - Triggers when there is a series error in Autoslew which needs manual intervention
 
 

@@ -6,11 +6,26 @@ A plugin for [N.I.N.A.](https://nighttime-imaging.eu/) (Nighttime Imaging 'N' As
 
 ## Features
 
-- Generate pointing models for telescope alignment.
-- Automatic MLTP path generation
-- Integration with NINA's Advanced Sequencer
-- Seamless communication with AutoSlew
+1. MLTP Path Generation System
 
+ - Automatically calculates optimal tracking paths for your specific observation parameters
+ - Integrates directly with AutoSlew
+ - Supports both interactive and fully automated sequencing modes
+
+2. Pointing Model Generation
+3. Sequence items
+ - Motor control
+ - Fan control
+ - Cover control
+
+# System requirements
+
+| Component          | Requirement                          |
+|--------------------|--------------------------------------|
+| N.I.N.A. Version   | 3.1.0 or later                      |
+| AutoSlew           | 5.2.4.8  or higher         |
+| Operating System   | Windows 10/11 (64-bit)              |
+| .NET Runtime       | Version 8.0                         |
 
 # Installation
 
@@ -28,66 +43,71 @@ A plugin for [N.I.N.A.](https://nighttime-imaging.eu/) (Nighttime Imaging 'N' As
   - Open/close telescope covers.
   - Power telescope motors on/off.
 
-# MLTP
+# MLTP Integration
 
-## Interactive Mode in ASA Tools
+## Interactive Mode Operation
 
 ![ASA Tools Interface](media/image2.png)
 ![image](https://github.com/user-attachments/assets/0e3b646e-f132-47d5-a3e0-b26e66122862)
 
-1. Select MLTP as Generator
-2. Import current coordinates from Telescope
-3. Select Start Time = Now with 0 offset
-4. Select End Time = Now with your desired offset (max 90)
-5. Select RA Interval (recommended 5°)
-6. Click "Generate points"
-7. Run the Builder by clicking the play button
 
-## In Advanced Sequencer
+1. **Initial Setup**  
+Select MLTP as your tracking generator and synchronize with your telescope's current coordinates.
 
+2. **Time Configuration**  
+- **Start Time**: Typically set to "Now" with zero offset  
+- **End Time**: "Now" plus your desired tracking duration (max 90 minutes recommended)  
+
+3. **Spatial Parameters**  
+Configure Right Ascension interval spacing (5° recommended for most use cases).
+
+4. **Execution**  
+Generate and validate your tracking points before final implementation.
+
+## Advanced Sequencer Integration
+For fully automated workflows, the plugin integrates seamlessly with N.I.N.A.'s Advanced Sequencer:
 ![Sequencer Integration](media/image3.png)
 
-- Drag the "MLTP Start" into your sequence (must be in a Target Container)
-- The mount should already be positioned on the object
-- Typical duration: ~1 minute for 90-minute path at 5° interval
+Key implementation notes:
 
-### Parameters
-- **Duration**: Maximum path length (ASA recommends max 90 minutes)
-- **RA Interval**: Distance between points (recommended 5°)
+* The "MLTP Start" instruction must be placed within a Target Container to properly inherit coordinate information
 
-# Technical Implementation
+* The mount should already be positioned on your target before sequence execution
 
-## Process Flow
-
-1. **Path Generation**
-   - Automatically generated when sequence executes
-   - Stops at desired length, meridian flip position, or horizon
-
-2. **Meridian Flip Position**
-   - Based on AutoSlew > Limits settings
-   - Safety margin: 0.1° reduction from calculated position
-
-3. **Distance Adjustment**
-   - Points adjusted for equidistant spacing
-   - May differ slightly from input value
-
-4. **Mount Movement**
-   - Slew to last point first
-   - Return to starting position to account for load changes
-
-5. **Image Processing**
-   - Captures and solves image at each point
-   - Requires ≥3 solved images to send to AutoSlew
-
-6. **LPT Button Behavior**
-   - Turns yellow when data received
-   - MLTP enabled immediately after processing
-
-7. **Disabling MLTP**
-   - Use "MLTP Stop" instruction
+* Typical path generation takes approximately 1-2 minutes for a 90-minute tracking duration
 
 
 
+## Path Generation Workflow
+1. Initial Calculation
+The system computes tracking paths using:
+
+ - Current equatorial coordinates
+
+ - User-defined duration limits
+
+ - Mechanical characteristics of your specific mount
+
+2. Safety Validation
+Paths automatically adjust for:
+
+- Meridian flip positions
+
+- Horizon limits
+
+3. Mount Movement
+Implements two-stage motion protocol:
+
+```mermaid
+graph TD
+  A[Start Position] --> B[Final Position Test]
+  B --> C[Return to Start]
+  C --> D[Begin Tracking]
+```
+### Status Monitoring
+Visual indicators in AutoSlew provide real-time feedback:
+
+* Yellow LPT Button: Confirms data receipt
 ### Triggers
 - **MLPT Flip Handling**:
   - Automate actions after a meridian flip.

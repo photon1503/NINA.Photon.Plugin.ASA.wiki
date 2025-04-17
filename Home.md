@@ -24,6 +24,7 @@ A plugin for [N.I.N.A.](https://nighttime-imaging.eu/) (Nighttime Imaging 'N' As
 
 ### Pointing Model Generation
 
+Create new pointing model and generate POX file for further calculation in Autoslew.
 
 # System requirements
 

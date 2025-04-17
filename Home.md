@@ -26,7 +26,9 @@ A plugin for [N.I.N.A.](https://nighttime-imaging.eu/) (Nighttime Imaging 'N' As
 
 Create new pointing model and generate POX file for further calculation in Autoslew.
 
+---
 # System requirements
+
 
 | Component          | Requirement                          |
 |--------------------|--------------------------------------|
@@ -35,6 +37,7 @@ Create new pointing model and generate POX file for further calculation in Autos
 | Operating System   | Windows 10/11 (64-bit)              |
 | .NET Runtime       | Version 8.0                         |
 
+---
 # Installation
 
 ## Manual Installation
@@ -51,25 +54,25 @@ Create new pointing model and generate POX file for further calculation in Autos
   - Open/close telescope covers.
   - Power telescope motors on/off.
 
+---
 # MLPT Integration
 
 ## Interactive Mode Operation
 
-![ASA Tools Interface](media/image2.png)
 ![image](https://github.com/user-attachments/assets/0e3b646e-f132-47d5-a3e0-b26e66122862)
 
 
 1. **Initial Setup**  
 Select MLPT as your tracking generator and synchronize with your telescope's current coordinates.
 
-2. **Time Configuration**  
+1. **Time Configuration**  
 - **Start Time**: Typically set to "Now" with zero offset  
 - **End Time**: "Now" plus your desired tracking duration (max 90 minutes recommended)  
 
-3. **Spatial Parameters**  
+1. **Spatial Parameters**  
 Configure Right Ascension interval spacing (5° recommended for most use cases).
 
-4. **Execution**  
+1. **Execution**  
 Generate and validate your tracking points before final implementation.
 
 ## Advanced Sequencer Integration
@@ -87,7 +90,7 @@ For fully automated workflows, the plugin integrates seamlessly with N.I.N.A.'s 
 
 * The mount should already be positioned on your target before sequence execution
 
-## Path Generation Workflow
+### Path Generation Workflow
  1. Initial Calculation
 The system computes tracking paths using:
 
@@ -103,3 +106,27 @@ The system computes tracking paths using:
 
 ### Status Monitoring
 A Yellow LPT Button in Autoslew confirms successful data receipt.
+
+---
+
+## Sequence Example
+
+- Sequence Start Area
+  - **Motor On**
+  - **Fans On**
+  - **Covers open**
+- Sequential Instruction Set
+  - Triggers: 
+    - **MLPT After Time**
+    - **MLPT After Flip**
+  - Loop Conditions: As needed
+  - Instructions: 
+    - Slew to 
+    - **MLPT Start**
+    - Take images (...)
+- Sequence End Area  
+  - **Fans Off**
+  - **Covers close**
+  - **Motor Off**
+  
+![alt text](image.png)

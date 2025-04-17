@@ -75,15 +75,16 @@ Generate and validate your tracking points before final implementation.
 For fully automated workflows, the plugin integrates seamlessly with N.I.N.A.'s Advanced Sequencer:
 ![Sequencer Integration](media/image3.png)
 
-Key implementation notes:
+###  Trigger Automation
+ - MLPT Flip Handling: Generate a new MLPT path after a meridian flip.
+ - MLPT After Time: Recreate the tracking path after a set duration.
+ - Error Handling: Run fallback sequences in response to software or hardware errors.
+
+### Key implementation notes:
 
 * The "MLTP Start" instruction must be placed within a Target Container to properly inherit coordinate information
 
 * The mount should already be positioned on your target before sequence execution
-
-* Typical path generation takes approximately 1-2 minutes for a 90-minute tracking duration
-
-
 
 ## Path Generation Workflow
 1. Initial Calculation
@@ -97,18 +98,13 @@ The system computes tracking paths using:
 
 The mount will slew to the last point of the MLPT path, to have the telescope balanced already. It will not take an image. It will then slew back and start with the images along the tracking path and again return to the starting position when finished.
 
+4. Typical path generation takes approximately 1-2 minutes for a 90-minute tracking duration
 
 ### Status Monitoring
-Visual indicators in AutoSlew provide real-time feedback:
+A Yellow LPT Button in Autoslew confirms successful data receipt.
 
-* Yellow LPT Button: Confirms data receipt
-### Triggers
-- **MLPT Flip Handling**:
-  - Create new MLPT after a meridian flip.
-- **MLPT After Time **:
-  - Create new MLPT after a given time.
-- **Error Handling**:
-  - Execute fallback sequences on equipment or software errors.
+
+
 
 
 

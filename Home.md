@@ -108,6 +108,17 @@ The system computes tracking paths using:
 A Yellow LPT Button in Autoslew confirms successful data receipt.
 
 ---
+## Dome 
+
+This plugin will turn off some dome settings in NINA and turn them back to their intial state when finished. Please **do not** interfear with these settings while MLPT or pointing model is running.
+
+You can stop the MLPT/pointing model process anytime by clicking on the stop button (either in interactive mode or in advanced sequencer).
+
+This plugin does also explicitly respect the pierside of the mount and synchronizes the shutter accordingly.
+
+[![Demo Video](https://img.youtube.com/vi/mxii6FCW5C8/0.jpg)](https://www.youtube.com/watch?v=mxii6FCW5C8)
+
+---
 
 ## Sequence Example
 
@@ -130,3 +141,9 @@ A Yellow LPT Button in Autoslew confirms successful data receipt.
   - **Motor Off**
   
 ![alt text](image.png)
+
+## Target Scheduler
+
+For Target Scheduler, please drag your MLPT triggers into the parent container (same as i.e. AF after time)
+
+To start MLPT, drag your **MLPT Start** sequence item into the TS custom event container "Before New Target Instructions".

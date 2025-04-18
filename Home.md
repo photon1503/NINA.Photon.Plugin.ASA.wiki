@@ -37,6 +37,8 @@ Create new pointing model and generate POX file for further calculation in Autos
 | Operating System   | Windows 10/11 (64-bit)              |
 | .NET Runtime       | Version 8.0                         |
 
+> All MLPT commands requires Autoslew 7.1.4.5 or higher.
+
 ---
 # Installation
 

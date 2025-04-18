@@ -117,23 +117,21 @@ This plugin does also explicitly respect the pierside of the mount and synchroni
 
 ## Sequence Example
 
-- Sequence Start Area
-  - **Motor On**
-  - **Fans On**
-  - **Covers open**
-- Sequential Instruction Set
-  - Triggers: 
-    - **MLPT After Time**
-    - **MLPT After Flip**
-  - Loop Conditions: As needed
-  - Instructions: 
-    - Slew to 
-    - **MLPT Start**
-    - Take images (...)
-- Sequence End Area  
-  - **Fans Off**
-  - **Covers close**
-  - **Motor Off**
+| **Section**               | **Action**                          | **Details**                  |
+|---------------------------|-------------------------------------|------------------------------|
+| **Sequence Start Area**   | Motor On                            |                              |
+|                           | Fans On                             |                              |
+|                           | Covers Open                         |                              |
+| **Instruction Set**       | **Triggers**                        | MLPT After Time              |
+|                           |                                     | MLPT After Flip              |
+|                           | **Loop Conditions**                 | As needed                    |
+|                           | **Instructions**                    | Slew To ...                      |
+|                           |                                     | MLPT Start                   |
+|                           |                                     | Take Images (...)            |
+| **Sequence End Area**     | Fans Off                            |                              |
+|                           | Covers Close                        |                              |
+|                           | Motor Off                           |                              |
+
   
 ![alt text](image.png)
 

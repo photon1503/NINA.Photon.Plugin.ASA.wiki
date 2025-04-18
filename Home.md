@@ -121,16 +121,16 @@ This plugin does also explicitly respect the pierside of the mount and synchroni
 |---------------------------|--------------------------|--------------------------------------------|
 | **Sequence Start Area**   | Motor On                 | Initialize mount tracking                  |
 |                           | Fans On                  | Start cooling system if needed             |
-|                           | Covers Open              | Open observatory or telescope covers       |
+|                           | Covers Open              | Open telescope covers       |
 | **Sequential Instruction Set** |                      |                                            |
 | **Triggers**              | MLPT After Time          | Based on time interval                     |
 |                           | MLPT After Flip          | Triggered after meridian flip              |
 | **Loop Conditions**       | As needed                | Define based on target visibility or time  |
 | **Instructions**          | Slew to                  | Target coordinates                         |
-|                           | MLPT Start               | Set duration, RA interval, and point count |
+|                           | MLPT Start               | Set duration and RA intervalt |
 |                           | Take images (...)        | Define exposure time, binning, filters, etc|
 | **Sequence End Area**     | Fans Off                 | Turn off cooling system                    |
-|                           | Covers Close             | Close observatory or telescope covers      |
+|                           | Covers Close             | Close telescope covers      |
 |                           | Motor Off                | Power down mount                           |
 
 

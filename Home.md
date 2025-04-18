@@ -51,6 +51,9 @@ Create new pointing model and generate POX file for further calculation in Autos
 
 ## Interactive Mode Operation
 
+> Tip: It's highly recommended to use the Interactive Mode to test MLPT performance before proceeding with the instructions in the Advanced Sequencer.
+> Make sure to check your star eccentricity (using Hocus Focus) before and after running MLPT.
+
 ![image](https://github.com/user-attachments/assets/0e3b646e-f132-47d5-a3e0-b26e66122862)
 
 

@@ -46,14 +46,6 @@ Create new pointing model and generate POX file for further calculation in Autos
 1. Close NINA
 2. Copy DLLs to: %localappdata%\NINA\Plugins\3.0.0\ASA Tools
 
-### Sequence Items
-- **MLPT Control**:
-  - Start/Stop MLPT tracking sequences.
-- **Equipment Management**:
-  - Turn fans on/off.
-  - Open/close telescope covers.
-  - Power telescope motors on/off.
-
 ---
 # MLPT Integration
 

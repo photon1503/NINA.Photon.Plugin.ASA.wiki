@@ -79,6 +79,7 @@ For fully automated workflows, the plugin integrates seamlessly with N.I.N.A.'s 
 ###  Trigger Automation
  - MLPT Flip Handling: Generate a new MLPT path after a meridian flip.
  - MLPT After Time: Recreate the tracking path after a set duration.
+ - MLPT Restart If Exceeds: Start MLPT if the next exposure is longer then the remaining MLPT time left.
  - Error Handling: Run fallback sequences in response to software or hardware errors.
 
 ### Key implementation notes:

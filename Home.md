@@ -81,6 +81,8 @@ For fully automated workflows, the plugin integrates seamlessly with N.I.N.A.'s 
  - MLPT After Time: Recreate the tracking path after a set duration.
  - MLPT Restart If Exceeds: Start MLPT if the next exposure is longer then the remaining MLPT time left.
  - Error Handling: Run fallback sequences in response to software or hardware errors.
+![image](https://github.com/user-attachments/assets/95087a40-026a-4eef-aa27-b1e4ff89afc5)
+
 
 ### Key implementation notes:
 
@@ -102,8 +104,13 @@ The system computes tracking paths using:
 
  2. Typical path generation takes approximately 1-2 minutes for a 90-minute tracking duration
 
+The MLPT path can be tracked, also when it was started using Advanced Sequencer, in the ASA Tools tab.
+![image](https://github.com/user-attachments/assets/87b965ec-479e-4c10-850b-2e59bfbd7b4f)
+
 ### Status Monitoring
 A Yellow LPT Button in Autoslew confirms successful data receipt.
+![image](https://github.com/user-attachments/assets/e70b0d75-edec-4ebc-8222-a77bab648fe9)
+
 
 ---
 ## Dome 

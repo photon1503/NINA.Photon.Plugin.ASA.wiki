@@ -48,6 +48,12 @@ Create new pointing model and generate POX file for further calculation in Autos
 1. Close NINA
 2. Copy DLLs to: %localappdata%\NINA\Plugins\3.0.0\ASA Tools
 
+
+---
+# Refraction weather data update
+
+To send current weather data (temperature, humidity, pressure) to Autoslew, you can use the instruction "Weather Update" and the trigger "Weather Update After xx min".
+
 ---
 # MLPT Integration
 

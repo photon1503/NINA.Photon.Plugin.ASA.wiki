@@ -16,11 +16,14 @@ A plugin for [N.I.N.A.](https://nighttime-imaging.eu/) (Nighttime Imaging 'N' As
  - Motor Control: Power telescope motors on or off.
  - Fan Control: Turn telescope fans on or off.
  - Cover Control: Open or close telescope covers.
+ - Update Autoslew with current weather information for refraction correction
 ### Triggers
+ - Relax Slews after a given time
  - Detect errors from AutoSlew.
  - Automatically create new MLPT paths after:
     - A meridian flip.
     - A set period of time.
+ - Automatic re-center after MLPT and Relax Slews
 
 ### Pointing Model Generation
 

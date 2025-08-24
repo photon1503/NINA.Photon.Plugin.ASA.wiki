@@ -22,6 +22,7 @@ A plugin for [N.I.N.A.](https://nighttime-imaging.eu/) (Nighttime Imaging 'N' As
  - Detect errors from AutoSlew.
  - Automatically create new MLPT paths after:
     - A meridian flip.
+    - When the next exposure is longer than the remaining MLPT time
     - A set period of time.
  - Automatic re-center after MLPT and Relax Slews
 
@@ -142,7 +143,7 @@ This plugin does also explicitly respect the pierside of the mount and synchroni
 |                           | Fans On                  | Start cooling system if needed             |
 |                           | Covers Open              | Open telescope covers       |
 | **Sequential Instruction Set** |                      |                                            |
-| **Triggers**              | MLPT After Time          | Based on time interval                     |
+| **Triggers**              | MLPT If Exceeds          | Dynamic based on MLPT duration                     |
 |                           | MLPT After Flip          | Triggered after meridian flip              |
 | **Loop Conditions**       | As needed                | Define based on target visibility or time  |
 | **Instructions**          | Slew to                  | Target coordinates                         |

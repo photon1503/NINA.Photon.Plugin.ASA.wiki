@@ -38,6 +38,7 @@ Create new pointing model and generate POX file for further calculation in Autos
 |--------------------|--------------------------------------|
 | N.I.N.A. Version   | 3.1.0 or later                      |
 | AutoSlew           | 5.2.4.8  or higher         |
+|           | 7.2.5.0  or higher for MLPT        |
 | Operating System   | Windows 10/11 (64-bit)              |
 | .NET Runtime       | Version 8.0                         |
 

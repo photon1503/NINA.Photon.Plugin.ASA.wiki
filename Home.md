@@ -55,9 +55,23 @@ Create new pointing model and generate POX file for further calculation in Autos
 
 
 ---
-# Refraction weather data update
+# Other tools
+## Refraction weather data update
 
 To send current weather data (temperature, humidity, pressure) to Autoslew, you can use the instruction "Weather Update" and the trigger "Weather Update After xx min".
+
+## Rotator limit trigger
+
+This trigger will flip the rotator by 180°, if it would hit the (hardware) limit before the next exposure. Needed only for AltAz mounts there the rotator is also the derotator.
+
+## Mount dither
+
+The mount dither trigger is similiar to the standard *Dither After* trigger, but will always use the mount for dithering. 
+
+Useful for users who are using PHD2 for autoguiding but want to use the mount for dithering.
+
+Note: The thresholds for pulse guide settlings can be found in Autoslew (PulseGuide Tolerance and Maximum Wait Time)
+![alt text](image-1.png)
 
 ---
 # MLPT Integration

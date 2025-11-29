@@ -4,33 +4,6 @@ A plugin for [N.I.N.A.](https://nighttime-imaging.eu/) (Nighttime Imaging 'N' As
 
 ---
 
-## Features
-
-### MLPT Path Generation System
-
- - Automatically calculates optimal tracking paths for your specific observation parameters
- - Integrates directly with AutoSlew
- - Supports both interactive and fully automated sequencing modes
-###  Sequence items
- - MLPT Control: Start/Stop MLPT tracking.
- - Motor Control: Power telescope motors on or off.
- - Fan Control: Turn telescope fans on or off.
- - Cover Control: Open or close telescope covers.
- - Update Autoslew with current weather information for refraction correction
-### Triggers
- - Relax Slews after a given time
- - Detect errors from AutoSlew.
- - Automatically create new MLPT paths after:
-    - A meridian flip.
-    - When the next exposure is longer than the remaining MLPT time
-    - A set period of time.
- - Automatic re-center after MLPT and Relax Slews
-
-### Pointing Model Generation
-
-Create new pointing model and generate POX file for further calculation in Autoslew.
-
----
 # System requirements
 
 
@@ -43,6 +16,7 @@ Create new pointing model and generate POX file for further calculation in Autos
 | .NET Runtime       | Version 8.0                         |
 
 > All MLPT commands requires Autoslew 7.1.4.5 or higher.
+> Some triggers require NINA 3.2 or higher
 
 ---
 # Installation
@@ -55,23 +29,64 @@ Create new pointing model and generate POX file for further calculation in Autos
 
 
 ---
-# Other tools
-## Refraction weather data update
+# Enhanced Plugin Tools
+This section details specialized tools and triggers designed to enhance your automated imaging workflow.
 
-To send current weather data (temperature, humidity, pressure) to Autoslew, you can use the instruction "Weather Update" and the trigger "Weather Update After xx min".
+## Motor Power
+![alt text](image-2.png)
+A dedicated instruction to power the ASA mount motors on or off. This can be used to conserve power when the mount is not in active use or as part of a safe shutdown procedure.
 
-## Rotator limit trigger
+## Fan Speed Control
+![alt text](image-3.png)
+A dedicated instruction to manage the cooling fan speed.
+Sets the fan to a specific speed level, typically from 1 (lowest) to 9 (highest).
 
-This trigger will flip the rotator by 180°, if it would hit the (hardware) limit before the next exposure. Needed only for AltAz mounts there the rotator is also the derotator.
+> This command is only functional when the fans are connected to and managed directly by Autoslew. It does not work if the fans are controlled via ASA ACC
 
-## Mount dither
+## Covers Control
+![alt text](image-4.png)
 
-The mount dither trigger is similiar to the standard *Dither After* trigger, but will always use the mount for dithering. 
+Dedicated instructions to open or close the ASA telescope covers.
 
-Useful for users who are using PHD2 for autoguiding but want to use the mount for dithering.
+Provides automated control to open covers at the start of a session and close them upon completion or in response to weather triggers.
 
-Note: The thresholds for pulse guide settlings can be found in Autoslew (PulseGuide Tolerance and Maximum Wait Time)
+> This command is only functional when the covers are connected to and managed directly by Autoslew. It does not work if the fans are controlled via ASA ACC
+
+##  Weather Data Update for Refraction Calculation
+![alt text](image-5.png)
+![alt text](image-7.png)
+
+To ensure the highest pointing and tracking accuracy, Autoslew requires current atmospheric data to calculate refraction. You can automate this process within the plugin.
+* Instruction: Weather Update
+
+* Trigger: Weather Update After XX min
+
+> The weather data should *NOT* be updated during an image session. The mount *WILL* move when sending new refraction data. Best practise is to send new data only before each imaging session.
+> 
+## Rotator Limit Avoidance Trigger
+![alt text](image-6.png)
+
+This advanced trigger is essential for Alt-Az mount users where the rotator also acts as a field derotator. It proactively prevents the rotator from reaching its mechanical limits during a sequence.
+
+* Function: The trigger continuously monitors the planned rotator position for the next exposure. If it detects that the rotator would hit its hardware limit, it automatically commands a 180° flip before the exposure begins. This ensures an uninterrupted imaging sequence without manual intervention.
+
+* Applicability: Required only for Alt-Az mounts with an integrated derotator.
+
+## Mount-Based Dithering Trigger
+![alt text](image-8.png)
+
+For users who guide with PHD2 but prefer to use the mount's native capabilities for dithering, this trigger provides a dedicated solution.
+
+* Function: The "Mount Dither" trigger operates similarly to the standard "Dither After" trigger but exclusively uses the mount (via the ASCOM/Alpaca driver) to perform the dithering motion, bypassing PHD2 for this specific task.
+
+> Note: The settling parameters for pulse guiding (which occur after the dither) are not configured in this plugin. These thresholds, namely PulseGuide Tolerance and Maximum Wait Time, are defined within the Autoslew application itself.
 ![alt text](image-1.png)
+
+## ASA Mount Error Monitor Trigger
+![alt text](image-9.png)
+This specialized trigger provides continuous monitoring for ASA mounts, specifically watching for motor-related fault conditions.
+
+Its purpose is to serve as a condition within a DIY Trigger block. When a motor error is detected, the trigger activates, allowing you to define a fully customized response.
 
 ---
 # MLPT Integration
@@ -96,61 +111,77 @@ Configure Right Ascension interval spacing (5° recommended for most use cases).
 
 1. **Execution**  
 Generate and validate your tracking points before final implementation.
+1. **Status Monitoring**
+Successful data transfer from the plugin to Autoslew is visually confirmed within the Autoslew application. A yellow indicator on the LPT button signifies that the MLPT data has been received and is being actively used by the mount's tracking model.
+![image](https://github.com/user-attachments/assets/e70b0d75-edec-4ebc-8222-a77bab648fe9)
+
+
+### Path Generation Workflow
+
+This section describes the process the plugin uses to generate and execute a Model Local Pointing Test (MLPT) tracking path.
+
+#### Initial Calculation
+The system begins by computing an optimal tracking path based on several key parameters. These include the current equatorial coordinates of the target, the user-defined meridian flip limit, and the minimum horizon limit. This ensures the generated path remains within safe and operational boundaries.
+
+To guarantee a valid model can be created, the process includes a dynamic safety feature. If the initial calculation determines that a standard path would intersect a limit—such as the horizon or meridian—with fewer than three data points possible, the system will automatically reduce the time interval between points. This adjustment ensures the collection of sufficient data for a reliable model, even under constrained conditions.
+
+#### Mount Movement and Execution
+Following the calculation, the mount performs a preparatory movement. It first slews to the final point of the generated MLPT path. This initial slew serves to pre-balance the telescope for the entire tracking duration. No image is taken at this position. The mount then returns to the starting point to begin the actual imaging sequence, capturing images at specified intervals along the predefined tracking path. Upon completion, the mount returns to its starting position.
+
+#### Performance and Monitoring
+A typical path generation for a 90-minute tracking duration is generally completed within one to two minutes. Once initiated, the progress of the MLPT tracking path can be monitored in real-time through the ASA Tools tab, regardless of whether the process was started via the Advanced Sequencer or interactively.
+![image](https://github.com/user-attachments/assets/87b965ec-479e-4c10-850b-2e59bfbd7b4f)
 
 ## Advanced Sequencer Integration
 For fully automated workflows, the plugin integrates seamlessly with N.I.N.A.'s Advanced Sequencer:
 
 
-###  Trigger Automation
- - MLPT Flip Handling: Generate a new MLPT path after a meridian flip.
- - MLPT After Time: Recreate the tracking path after a set duration.
- - MLPT Restart If Exceeds: Start MLPT if the next exposure is longer then the remaining MLPT time left.
- - Error Handling: Run fallback sequences in response to software or hardware errors.
-![image](https://github.com/user-attachments/assets/95087a40-026a-4eef-aa27-b1e4ff89afc5)
+###  MLPT Automation Triggers
+
+This section details the available triggers for automating the Model Local Pointing Test (MLPT).
+
+All relevant MLPT triggers and sequence items include a "Reslew" checkbox. When this option is enabled, the system will automatically perform a plate-solve and recenter the target in the frame after a new MLPT model has been successfully generated. This ensures your target remains perfectly positioned following the adjustment.
+
+#### MLPT After Flip
+![alt text](image-10.png)
+This trigger initiates the creation and execution of a new MLPT model immediately following a meridian flip. This ensures pointing accuracy is maintained on the new side of the pier.
+
+NINA 3.2 and above: The plugin integrates directly with NINA's internal event system, automatically triggering upon a successful flip.
+
+Legacy NINA versions (Pre-3.2): The plugin employs a manual detection method to identify a flip event and activate the process.
+
+#### MLPT If Exceeds
+![alt text](image-11.png)
+This trigger performs a proactive check before each exposure to ensure data integrity. It reads the "Remaining MLPT Time" value from Autoslew. If the duration of the next planned exposure is longer than this remaining time, the trigger will automatically start a new MLPT. This prevents a situation where the guiding model expires mid-exposure, which could compromise image quality.
+
+#### MLPT After Time
+![alt text](image-12.png)
+As the name implies, this trigger will regenerate the MLPT tracking model after a user-defined time interval has elapsed. This is used to periodically refresh the model to account for gradual changes in the mount's alignment or atmospheric conditions.
+
+> For most use cases, the "If Exceeds" trigger provides the most efficient and robust automation, making the "After Time" trigger redundant. The "If Exceeds" trigger intelligently initiates a new MLPT only when needed, based on the model's remaining validity.
+> The "After Time" trigger is retained for legacy compatibility and for specific scenarios where a user may require a forced model recalibration at a fixed interval, regardless of the model's current status.
 
 
-### Key implementation notes:
+### MLPT Sequence items 
 
-* The "MLTP Start" instruction must be placed within a Target Container to properly inherit coordinate information
+#### MLPT Start
+![alt text](image-13.png)
+This instruction initiates the Model Local Pointing Test (MLPT) process. It should be executed immediately before your first imaging exposure to ensure the highest possible tracking accuracy from the start of your data acquisition.
 
-* The mount should already be positioned on your target before sequence execution
+> - The "MLPT Start" instruction must be placed inside a Target Container. This is essential for the plugin to correctly inherit the target's celestial coordinates.
+> - The mount must already be slewed and settled on the intended target before the sequence reaches this instruction.
 
-### Path Generation Workflow
- 1. Initial Calculation
-The system computes tracking paths using:
+#### MLPT Stop
+![alt text](image-14.png)
+This instruction provides a method to manually terminate the MLPT process before the end of a sequence. It is useful for advanced sequencing or troubleshooting.
 
-    - Current equatorial coordinates
-    - Meridian flip limit
-    - Horizon limits
-
- 1. Mount Movement
-
-    The mount will slew to the last point of the MLPT path, to have the telescope balanced already. It will not take an image. It will then slew back and start with the images along the tracking path and again return to the starting position when finished.
-
- 2. Typical path generation takes approximately 1-2 minutes for a 90-minute tracking duration
-
-The MLPT path can be tracked, also when it was started using Advanced Sequencer, in the ASA Tools tab.
-![image](https://github.com/user-attachments/assets/87b965ec-479e-4c10-850b-2e59bfbd7b4f)
-
-### Status Monitoring
-A Yellow LPT Button in Autoslew confirms successful data receipt.
-![image](https://github.com/user-attachments/assets/e70b0d75-edec-4ebc-8222-a77bab648fe9)
+> Autoslew does not automatically disable MLPT when the mount slews to a new target. Using this instruction ensures the MLPT process is cleanly stopped when it is no longer required for the current target or conditions.
+> 
 
 
 ---
-## Dome 
 
-This plugin will turn off some dome settings in NINA and turn them back to their intial state when finished. Please **do not** interfear with these settings while MLPT or pointing model is running.
-
-You can stop the MLPT/pointing model process anytime by clicking on the stop button (either in interactive mode or in advanced sequencer).
-
-This plugin does also explicitly respect the pierside of the mount and synchronizes the shutter accordingly.
-
-[![Demo Video](https://img.youtube.com/vi/mxii6FCW5C8/0.jpg)](https://www.youtube.com/watch?v=mxii6FCW5C8)
-
----
-
-## Sequence Example
+## Advanced Sequence Example
 
 | **Section**               | **Details**             | **Comments / Notes**                      |
 |---------------------------|--------------------------|--------------------------------------------|
@@ -171,6 +202,21 @@ This plugin does also explicitly respect the pierside of the mount and synchroni
 
   
 ![alt text](image.png)
+
+## Important Operational Notes 
+
+### Automated Dome Control
+To ensure a safe and successful operation, this plugin automatically manages your dome settings during the Model Local Pointing Test (MLPT) and pointing model building processes.
+
+The plugin will temporarily disable specific dome-related functions in NINA and will restore them to their original state upon completion.
+
+Please do not manually adjust dome settings or synchronization while these processes are active. Interfering may cause conflicts, interruptions, or incorrect model data.
+
+You maintain full control over the procedure. You can safely terminate the MLPT or pointing model run at any time by clicking the Stop button, available in both the interactive and advanced sequencer interfaces.
+
+You can configure this behavior in the plugin options. Enable the "Use native NINA dome control" setting if you prefer NINA to manage the dome during these operations instead of the plugin's internal logic.
+
+[![Demo Video](https://img.youtube.com/vi/mxii6FCW5C8/0.jpg)](https://www.youtube.com/watch?v=mxii6FCW5C8)
 
 ## Target Scheduler
 

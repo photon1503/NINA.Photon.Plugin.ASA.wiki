@@ -140,7 +140,7 @@ For fully automated workflows, the plugin integrates seamlessly with N.I.N.A.'s 
 
 This section details the available triggers for automating the Model Local Pointing Test (MLPT).
 
-All relevant MLPT triggers and sequence items include a "Reslew" checkbox. When this option is enabled, the system will automatically perform a plate-solve and recenter the target in the frame after a new MLPT model has been successfully generated. This ensures your target remains perfectly positioned following the adjustment.
+All relevant MLPT triggers and sequence items include a "Re-center" toggle. When this option is enabled, the system will automatically perform a plate-solve and recenter the target in the frame after a new MLPT model has been successfully generated. This ensures your target remains perfectly positioned following the adjustment.
 
 #### MLPT After Flip
 ![alt text](image-10.png)

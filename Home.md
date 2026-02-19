@@ -9,9 +9,9 @@ A plugin for [N.I.N.A.](https://nighttime-imaging.eu/) (Nighttime Imaging 'N' As
 
 | Component          | Requirement                          |
 |--------------------|--------------------------------------|
-| N.I.N.A. Version   | 3.1.0 or later                      |
-| AutoSlew           | 5.2.4.8  or higher         |
-|           | 7.2.5.0  or higher for MLPT        |
+| N.I.N.A. Version   | 3.1.0 or later                       |
+| AutoSlew           | 5.2.4.8 or higher                    |
+|                    | 7.2.5.0 or higher for MLPT           |
 | Operating System   | Windows 10/11 (64-bit)              |
 | .NET Runtime       | Version 8.0                         |
 
@@ -26,6 +26,42 @@ A plugin for [N.I.N.A.](https://nighttime-imaging.eu/) (Nighttime Imaging 'N' As
 1. Download latest version from https://github.com/photon1503/NINA.Photon.Plugin.ASA/releases
 1. Close NINA
 2. Copy DLLs to: %localappdata%\NINA\Plugins\3.0.0\ASA Tools
+
+
+---
+# Mount Model Builder
+
+## Point Generators
+
+The model builder provides three point generation modes:
+
+1. **AutoGrid** — Generates an ASA-style grid with dual-side meridian overlap. East and west sky halves are sampled separately. Overlap points near the meridian are duplicated for both pier-side solutions. Each generated point stores a desired pier side.
+
+1. **MLPT (Sidereal Path)** — Generates a local tracking path for the current target. See [MLPT Integration](#mlpt-integration) below.
+
+1. **Golden Spiral** — Classic full-sky spiral distribution.
+
+AutoGrid also offers selectable pathing modes (legacy sweep vs. ASA-style band traversal) and a **Show path** toggle to visualize the slew order in the charts.
+
+## Pier Side Enforcement
+
+During a model build, the builder calls the ASA-specific ASCOM action `forcenextpierside` before each slew to place the mount on the correct side. If the active driver does not support this action, the builder disables it automatically and continues without interruption.
+
+> For MLPT / Sidereal Path builds, pier-side forcing is skipped. The mount keeps its native pier-side behaviour near the meridian limits.
+
+## Minimum Distance to Horizon
+
+A global **Minimum distance to horizon (°)** setting keeps all generated points above a safety margin from the local horizon. This limit is applied during point generation and visibility checks, so the chart display and the actual model build always agree on which points are valid.
+
+## Chart Features
+
+Both the Alt/Az chart and the polar chart include the following aids:
+
+- East/west pier-side coloring for generated points
+- Celestial pole marker (**NCP** / **SCP**, hemisphere-aware) with a show/hide toggle
+- Meridian limit lines with a show/hide toggle (persisted across sessions)
+- High-visibility mount position marker (orange target crosshair)
+- Polar chart orientation: **E** on the left, **W** on the right
 
 
 ---
@@ -107,7 +143,8 @@ Select MLPT as your tracking generator and synchronize with your telescope's cur
 - **End Time**: "Now" plus your desired tracking duration (max 90 minutes recommended)  
 
 1. **Spatial Parameters**  
-Configure Right Ascension interval spacing (5° recommended for most use cases).
+Configure the Right Ascension interval spacing (3-5° recommended for most use cases).
+Optionally set **Path Offset** (in RA-minutes) to shift the generated sidereal path start. Negative values shift towards RA−, positive values shift towards RA+ (future).
 
 1. **Execution**  
 Generate and validate your tracking points before final implementation.
@@ -128,9 +165,20 @@ To guarantee a valid model can be created, the process includes a dynamic safety
 #### Mount Movement and Execution
 Following the calculation, the mount performs a preparatory movement. It first slews to the final point of the generated MLPT path. This initial slew serves to pre-balance the telescope for the entire tracking duration. No image is taken at this position. The mount then returns to the starting point to begin the actual imaging sequence, capturing images at specified intervals along the predefined tracking path. Upon completion, the mount returns to its starting position.
 
+> During MLPT builds, pier-side forcing is not used. The mount keeps its native pier-side behaviour, which is important when tracking near the meridian limits.
+
 #### Performance and Monitoring
 A typical path generation for a 90-minute tracking duration is generally completed within one to two minutes. Once initiated, the progress of the MLPT tracking path can be monitored in real-time through the ASA Tools tab, regardless of whether the process was started via the Advanced Sequencer or interactively.
 ![image](https://github.com/user-attachments/assets/87b965ec-479e-4c10-850b-2e59bfbd7b4f)
+
+#### MLPT Diagnostics Charts
+
+After an MLPT run completes, the plugin shows RA and DE error charts (Image # vs. arcseconds) to help evaluate tracking performance.
+
+Two chart options are available:
+
+* **Relative**: Uses the first solved point as the zero reference. All subsequent errors are shown as drift relative to that baseline.
+* **Match Y-axis scale**: Forces both the RA and DE charts to use the same Y-axis range, based on the larger error of the two. This makes it easier to compare RA and DE at a glance.
 
 ## Advanced Sequencer Integration
 For fully automated workflows, the plugin integrates seamlessly with N.I.N.A.'s Advanced Sequencer:
@@ -193,7 +241,7 @@ This instruction provides a method to manually terminate the MLPT process before
 |                           | MLPT After Flip          | Triggered after meridian flip              |
 | **Loop Conditions**       | As needed                | Define based on target visibility or time  |
 | **Instructions**          | Slew to                  | Target coordinates                         |
-|                           | MLPT Start               | Set duration and RA intervalt |
+|                           | MLPT Start               | Set duration and RA interval  |
 |                           | Take images (...)        | Define exposure time, binning, filters, etc|
 | **Sequence End Area**     | Fans Off                 | Turn off cooling system                    |
 |                           | Covers Close             | Close telescope covers      |

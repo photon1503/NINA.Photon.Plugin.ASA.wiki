@@ -10,6 +10,7 @@ A plugin for [N.I.N.A.](https://nighttime-imaging.eu/) (Nighttime Imaging 'N' As
 - [Getting Started](#getting-started)
 - [Which Feature Do I Need?](#which-feature-do-i-need)
 - [Mount Model Builder](#mount-model-builder)
+  - [Grid Import / Export](#grid-import--export)
 - [MLPT Integration](#mlpt-integration)
 - [Advanced Sequence Example](#advanced-sequence-example)
 - [Typical Imaging Night Workflow](#typical-imaging-night-workflow)
@@ -106,9 +107,10 @@ Before using this plugin, confirm the following are in place:
 | Every imaging session, before first exposure | [MLPT Start](#mlpt-start) (manually or via sequence) |
 | Long sessions — refresh MLPT automatically | [MLPT If Exceeds](#mlpt-if-exceeds) trigger (recommended) or [MLPT After Time](#mlpt-after-time) |
 | Session crosses the meridian | [MLPT After Flip](#mlpt-after-flip) trigger |
-| Alt-Az mount with field derotator | [Rotator Limit Avoidance](#rotator-limit-avoidance-trigger) trigger |
-| Guiding with PHD2 but want mount-native dithering | [Mount Dither](#mount-based-dithering-trigger) trigger |
+| Alt-Az mount with field derotator | [Flip Rotator If Needed](#rotator-limit-avoidance-trigger) trigger |
+| Guiding with PHD2 but want mount-native dithering | [Mount Dither After](#mount-based-dithering-trigger) trigger |
 | Reducing hysteresis in the drive | [Relax Slew After Time](#relax-slew-after-time) trigger |
+| Save / reuse a generated point grid | [Grid Import / Export](#grid-import--export) |
 | Automating fan / cover / motor control | [Enhanced Plugin Tools](#enhanced-plugin-tools) sequence items |
 
 ---
@@ -219,6 +221,16 @@ Load the generated POX file into Autoslew and calculate the model from there.
 
 * **Legacy DDM mode** — Controls the POX format written by the plugin. Enable for older Autoslew versions (5.2.4.8). Disable for newer versions that uses the extended POX format. When in doubt, check your AutoSlew version — if it is 7.x or later, disable Legacy DDM.
 
+## Grid Import / Export
+
+Generated point grids can be saved to a `.grd` file and reloaded later. This is useful for:
+- Reusing the same distribution across multiple nights without regenerating.
+- Sharing a proven grid between NINA and ASA Sequence.
+
+Use the **Import** and **Export** buttons in the model builder tab. Grid files are stored by default in `%programdata%\ASA\Sequence\Grids\`. Only points in the **Generated** state are included in an export; failed or removed points are not saved.
+
+
+
 ---
 # MLPT Integration
 
@@ -293,6 +305,8 @@ NINA 3.2 and above: The plugin integrates directly with NINA's internal event sy
 Legacy NINA versions (Pre-3.2): The plugin employs a manual detection method to identify a flip event and activate the process.
 
 #### MLPT If Exceeds
+> In the NINA sequencer this item is listed as **"MLPT Restart If Exceeds"**.
+
 ![alt text](image-11.png)
 This trigger performs a proactive check before each exposure to ensure data integrity. It reads the "Remaining MLPT Time" value from Autoslew. If the duration of the next planned exposure is longer than this remaining time, the trigger will automatically start a new MLPT. This prevents a situation where the guiding model expires mid-exposure, which could compromise image quality.
 
@@ -408,6 +422,8 @@ To ensure the highest pointing and tracking accuracy, Autoslew requires current 
 > The weather data should *NOT* be updated during an imaging session. The mount *WILL* move when sending new refraction data. Best practice is to send new data only before each imaging session.
 
 ## Rotator Limit Avoidance Trigger
+> In the NINA sequencer this item is listed as **"Flip Rotator If Needed"**.
+
 ![alt text](image-6.png)
 
 This advanced trigger is essential for Alt-Az mount users where the rotator also acts as a field derotator. It proactively prevents the rotator from reaching its mechanical limits during a sequence.
@@ -417,6 +433,8 @@ This advanced trigger is essential for Alt-Az mount users where the rotator also
 * Applicability: Required only for Alt-Az mounts with an integrated derotator.
 
 ## Mount-Based Dithering Trigger
+> In the NINA sequencer this item is listed as **"Mount Dither After"**.
+
 ![alt text](image-8.png)
 
 For users who guide with PHD2 but prefer to use the mount's native capabilities for dithering, this trigger provides a dedicated solution.
@@ -427,6 +445,8 @@ For users who guide with PHD2 but prefer to use the mount's native capabilities 
 ![alt text](image-1.png)
 
 ## ASA Mount Error Monitor Trigger
+> In the NINA sequencer this item is listed as **"On Error"**.
+
 ![alt text](image-9.png)
 This trigger provides continuous monitoring for ASA mounts, specifically watching for motor-related fault conditions.
 
@@ -462,6 +482,16 @@ You can configure this behavior in the plugin options. Enable the "Use native NI
 ---
 
 # Troubleshooting
+
+## Plate Solve Fails During Model Build
+
+**Symptoms**: Points are marked as failed; the build completes with many skipped points.
+
+**Fixes**:
+- Ensure ASTAP (or your solver) has a star database installed and is selected in NINA's plate solve settings.
+- Increase the search radius in the solver settings, or enable **Allow blind solves** in the plugin options as a fallback. Note: blind solves are much slower.
+- Check that your exposure time and gain produce a reasonable star field. Too bright or too short may give too few stars.
+- Make sure the system clock is correct — wrong time causes large coordinate offsets that defeat narrow-field solvers.
 
 ## MLPT Shows Fewer Than 3 Points
 
@@ -583,4 +613,5 @@ A consolidated reference of all configurable options. Options are set in the **A
 |---|---|---|
 | Use native NINA dome control | Off | Let NINA manage dome synchronization during MLPT/model builds instead of the plugin. |
 | Log commands | Off | Write ASCOM commands to the NINA log. Useful for debugging driver issues. |
+
 

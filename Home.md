@@ -1,6 +1,6 @@
 # ASA Tools for N.I.N.A. Plugin
 
-A plugin for [N.I.N.A.](https://nighttime-imaging.eu/) (Nighttime Imaging 'N' Astronomy) designed to enhance automation workflows for ASA mounts. This plugin provides sequence items and triggers for controlling MLPT workflows, equipment management, and error handling.
+A plugin for [N.I.N.A.](https://nighttime-imaging.eu/) (Nighttime Imaging 'N' Astronomy) designed to enhance automation workflows for ASA mounts. This plugin provides sequence items and triggers for controlling MLPT workflows, building full-sky models, equipment management, and error handling.
 
 ---
 
@@ -9,7 +9,7 @@ A plugin for [N.I.N.A.](https://nighttime-imaging.eu/) (Nighttime Imaging 'N' As
 
 | Component          | Requirement                          |
 |--------------------|--------------------------------------|
-| N.I.N.A. Version   | 3.1.0 or later                       |
+| N.I.N.A. Version   | 3.2 or later                       |
 | AutoSlew           | 5.2.4.8 or higher                    |
 |                    | 7.2.5.0 or higher for MLPT           |
 | Operating System   | Windows 10/11 (64-bit)              |
@@ -33,15 +33,30 @@ A plugin for [N.I.N.A.](https://nighttime-imaging.eu/) (Nighttime Imaging 'N' As
 
 ## Point Generators
 
-The model builder provides three point generation modes:
+The model builder provides the following point generation modes:
 
-1. **AutoGrid** — Generates an ASA-style grid with dual-side meridian overlap. East and west sky halves are sampled separately. Overlap points near the meridian are duplicated for both pier-side solutions. Each generated point stores a desired pier side.
+* **AutoGrid** — see below
+* **Golden Spiral** — Classic full-sky spiral distribution
 
-1. **MLPT (Sidereal Path)** — Generates a local tracking path for the current target. See [MLPT Integration](#mlpt-integration) below.
+For MLPT (Sidereal Path) point generation, see [MLPT Integration](#mlpt-integration).
 
-1. **Golden Spiral** — Classic full-sky spiral distribution.
+## AutoGrid
 
-AutoGrid also offers selectable pathing modes (legacy sweep vs. ASA-style band traversal) and a **Show path** toggle to visualize the slew order in the charts.
+AutoGrid generates an ASA-style grid with dual-side meridian overlap. The east and west sky halves are sampled separately. Overlap points near the meridian are duplicated for both pier-side solutions. Each generated point stores a desired pier side.
+
+Two input modes are available:
+
+* **Desired points** — Set a target point count (3–1000). The generator distributes that many points across the visible sky.
+* **RA / Dec spacing** — Define fixed spacing in degrees for both RA and Dec axes. The generator fills the visible sky at the given intervals.
+
+### Pathing Options
+
+AutoGrid supports two slew ordering modes:
+
+* **Legacy Azimuth Sweep** — Traverses points in a simple azimuth sweep.
+* **ASA Band Path** — Groups points into altitude bands and traverses them in an ASA-style band pattern, which improves the final model.
+
+Enable **Show path** to visualize the planned slew order as a dotted line in both charts.
 
 ## Pier Side Enforcement
 
@@ -62,6 +77,42 @@ Both the Alt/Az chart and the polar chart include the following aids:
 - Meridian limit lines with a show/hide toggle (persisted across sessions)
 - High-visibility mount position marker (orange target crosshair)
 - Polar chart orientation: **E** on the left, **W** on the right
+
+## Building a Full Sky Model
+
+Once points have been generated (via AutoGrid or Golden Spiral), you can start a full sky model build directly from the model builder tab.
+
+> Always sync your telescope to a known position before starting a model build. A plate solve in NINA is the easiest way to do this.
+> Also clear your old (current) model in Autoslew before building a new one.
+
+### Build Process
+
+The builder slews to each generated point, takes an exposure, and plate solves the result. The solved coordinates are compared against the expected position to produce pointing error data. When all points are processed, the results are written to a POX file that can be loaded into Autoslew to calculate the final pointing model.
+
+### Build Options
+
+The following settings are available in the plugin options:
+
+* **Max concurrency** — Maximum number of plate solves that can run in parallel. Increase this if you have enough system memory and use a fast solver like ASTAP with blind solves disabled.
+* **Allow blind solves** — Plate solving normally uses a narrow search radius for speed. If the pointing model is very far off (more than 30°), this fallback enables blind solving at the cost of longer build times.
+* **Plate solve subframe %** — Percentage of the full camera resolution to use for plate solve exposures. An alternative to binning that increases pixel scale.
+* **Builder retries** — How many times to retry when individual points fail. Only the failed points are reprocessed; previous successful solves are reused.
+* **Max failed points** — If more than this many points have failed after a build iteration, no further retry is attempted.
+
+* **Alternate directions between iterations** — Reverses the slew order on each retry iteration. This helps reduce overall scope and dome movement.
+
+### Sorting and Dome Options
+
+* **Minimize meridian flips** — Completes all points on one side of the meridian before crossing to the other side. If you use a dome, this can cause a large dome movement mid-build.
+* **Minimize dome movement** — Orders points by calculated dome azimuth instead of scope azimuth, reducing dome travel.
+* **Dome shutter width (mm)** — If set, used to determine whether the scope is pointing through the dome opening instead of relying on NINA's dome threshold setting.
+* **West to East** — By default points are processed east to west. Enable this to reverse the order.
+
+### POX Output
+
+After a successful build, the plugin writes a POX file to `%programdata%\ASA\Sequence\`. You can configure a custom output directory in the plugin options if you are running Autoslew on a different computer or want more control over file management.
+
+Load the generated POX file into Autoslew and calculate the model from there.
 
 
 ---

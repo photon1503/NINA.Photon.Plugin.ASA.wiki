@@ -463,8 +463,6 @@ You can configure this behavior in the plugin options. Enable the "Use native NI
 
 # Troubleshooting
 
-nate offsets that defeat narrow-field solvers.
-
 ## MLPT Shows Fewer Than 3 Points
 
 **Symptoms**: MLPT Start or trigger logs a warning that fewer than 3 points are available; no model is built.

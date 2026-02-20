@@ -122,7 +122,7 @@ Before using this plugin, confirm the following are in place:
 
 The model builder tab provides an interactive environment for generating sky coverage points and building a full-sky pointing model.
 
-<img width="1065" height="1155" alt="image" src="https://github.com/user-attachments/assets/b69279b0-b21b-49eb-b60d-732dfe2616dd" />
+<img alt="image" src="https://github.com/user-attachments/assets/b69279b0-b21b-49eb-b60d-732dfe2616dd" />
 
 
 

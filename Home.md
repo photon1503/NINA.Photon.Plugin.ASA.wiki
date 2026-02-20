@@ -535,6 +535,14 @@ You can configure this behavior in the plugin options. Enable the "Use native NI
 **Fix**: This is expected — AutoSlew recalculates refraction and adjusts pointing when new atmospheric data arrives. **Do not send weather updates during an active imaging session.** Use the Weather Update sequence item or trigger only at the start of a session.
 
 ---
+# Autoslew Settings
+
+Recommended settings for Autoslew
+
+* Mount > Limits > Minimum flip distance for east-side slews should be 0
+* Control > ASCOM Alpaca > Enable Ascom to Homefind needs to be enabled in order to use the NINA Homefind command
+  
+---
 
 # Plugin Options Reference
 
@@ -613,5 +621,3 @@ A consolidated reference of all configurable options. Options are set in the **A
 |---|---|---|
 | Use native NINA dome control | Off | Let NINA manage dome synchronization during MLPT/model builds instead of the plugin. |
 | Log commands | Off | Write ASCOM commands to the NINA log. Useful for debugging driver issues. |
-
-

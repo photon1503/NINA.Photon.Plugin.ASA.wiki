@@ -165,7 +165,7 @@ During a model build, the builder calls the ASA-specific ASCOM action `forcenext
 
 A global **Minimum distance to horizon (°)** setting keeps all generated points above a safety margin from the local horizon. This limit is applied during point generation and visibility checks, so the chart display and the actual model build always agree on which points are valid.
 
-<img width="989" height="573" alt="image" src="https://github.com/user-attachments/assets/9d48732c-78a7-4f3a-921e-9cb0f86d7b12" />
+<img alt="image" src="https://github.com/user-attachments/assets/9d48732c-78a7-4f3a-921e-9cb0f86d7b12" />
 
 
 ## Chart Features

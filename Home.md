@@ -373,8 +373,7 @@ This instruction provides a method to manually terminate the MLPT process before
 |                           | [Motor Off](#motor-power)                | Power down mount                           |
 
 
-  
-![alt text](image.png)
+ 
 
 ### Target Scheduler
 

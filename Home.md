@@ -411,11 +411,11 @@ This section walks through a complete automated imaging session using the plugin
 # Enhanced Plugin Tools
 
 ## Motor Power
-![alt text](image-2.png)
+
 A dedicated instruction to power the ASA mount motors on or off. This can be used to conserve power when the mount is not in active use or as part of a safe shutdown procedure.
 
 ## Fan Speed Control
-![alt text](image-3.png)
+
 A dedicated instruction to manage the cooling fan speed.
 Sets the fan to a specific speed level, typically from 1 (lowest) to 9 (highest).
 
@@ -423,7 +423,7 @@ Sets the fan to a specific speed level, typically from 1 (lowest) to 9 (highest)
 > This command is only functional when the fans are connected to and managed directly by Autoslew. It does not work if the fans are controlled via ASA ACC.
 
 ## Covers Control
-![alt text](image-4.png)
+
 
 Dedicated instructions to open or close the ASA telescope covers.
 
@@ -468,7 +468,7 @@ For users who guide with PHD2 but prefer to use the mount's native capabilities 
 
 > [!NOTE] 
 > The settling parameters for pulse guiding (which occur after the dither) are not configured in this plugin. These thresholds, namely PulseGuide Tolerance and Maximum Wait Time, are defined within the Autoslew application itself.
-![alt text](image-1.png)
+
 
 ## ASA Mount Error Monitor Trigger
 > [!TIP] 

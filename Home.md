@@ -122,6 +122,8 @@ Before using this plugin, confirm the following are in place:
 
 The model builder tab provides an interactive environment for generating sky coverage points and building a full-sky pointing model.
 
+<img width="1065" height="1155" alt="image" src="https://github.com/user-attachments/assets/b69279b0-b21b-49eb-b60d-732dfe2616dd" />
+
 
 
 ## Point Generators
@@ -163,6 +165,7 @@ During a model build, the builder calls the ASA-specific ASCOM action `forcenext
 
 A global **Minimum distance to horizon (°)** setting keeps all generated points above a safety margin from the local horizon. This limit is applied during point generation and visibility checks, so the chart display and the actual model build always agree on which points are valid.
 
+<img width="989" height="573" alt="image" src="https://github.com/user-attachments/assets/9d48732c-78a7-4f3a-921e-9cb0f86d7b12" />
 
 
 ## Chart Features
@@ -296,6 +299,9 @@ A typical path generation for a 90-minute tracking duration is generally complet
 #### MLPT Diagnostics Charts
 
 After an MLPT run completes, the plugin shows RA and DE error charts (Image # vs. arcseconds) to help evaluate tracking performance.
+
+<img width="470" height="305" alt="image" src="https://github.com/user-attachments/assets/d8a202c8-38cf-40cf-9665-f9fb33fd2489" />
+
 
 Two chart options are available:
 

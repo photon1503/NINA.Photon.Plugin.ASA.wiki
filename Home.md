@@ -60,9 +60,11 @@ ASCOM is the standard interface between astronomy software and mount hardware on
 | Operating System   | Windows 10/11 (64-bit)              |
 | .NET Runtime       | Version 8.0                         |
 
-> [!NOTE] All MLPT commands require Autoslew 7.1.4.5 or higher.
+> [!NOTE]
+> All MLPT commands require Autoslew 7.1.4.5 or higher.
 
-> [!NOTE] Some triggers require NINA 3.2 or higher.
+> [!NOTE]
+> Some triggers require NINA 3.2 or higher.
 
 ---
 # Installation
